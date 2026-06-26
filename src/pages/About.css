@@ -1,0 +1,179 @@
+.aboutContainer {
+  background-color: #F3F4F6;
+  color: #111827;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.aboutTitle {
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+.aboutContent {
+  line-height: 1.8;
+}
+
+.aboutList {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+/* HERO SECTION */
+.aboutHero {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+}
+
+.aboutHero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.heroOverlay h1 {
+  font-size: 3rem;
+  letter-spacing: 3px;
+}
+
+.heroOverlay p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* STORY SECTION */
+.aboutSection {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 60px 0;
+}
+
+.aboutText {
+  flex: 1;
+}
+
+.aboutText h2 {
+  margin-bottom: 20px;
+  color: #ec4899;
+}
+
+.aboutImage {
+  flex: 1;
+}
+
+.aboutImage img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* MISSION SECTION */
+.missionSection {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.missionSection h2 {
+  color: #ec4899;
+  margin-bottom: 20px;
+}
+
+.missionSection p {
+  max-width: 800px;
+  margin: 10px auto;
+  line-height: 1.8;
+}
+
+/* FEATURES SECTION */
+.featuresSection {
+  margin-top: 60px;
+}
+
+.featuresSection h2 {
+  text-align: center;
+  color: #ec4899;
+  margin-bottom: 30px;
+}
+
+.featureCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card span {
+  font-size: 2rem;
+}
+
+.card h3 {
+  margin: 15px 0;
+  color: #111827;
+}
+
+.card p {
+  color: #6b7280;
+}
+
+/* WHY CHOOSE US LIST */
+.aboutList li {
+  background: white;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .aboutSection {
+    flex-direction: column;
+  }
+
+  .heroOverlay h1 {
+    font-size: 2rem;
+  }
+
+  .heroOverlay p {
+    font-size: 1rem;
+  }
+
+  .aboutContainer {
+    padding: 20px;
+  }
+
+  .featureCards {
+    grid-template-columns: 1fr;
+  }
+}

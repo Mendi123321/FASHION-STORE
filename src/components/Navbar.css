@@ -1,0 +1,181 @@
+/* Navbar base */
+.navbar {
+  background-color: #1F2937;
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.navbar.scrolled {
+  padding: 0.7rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  letter-spacing: 1px;
+
+}
+
+/* Desktop nav */
+.desktopNav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+}
+
+/* Links */
+.navLink {
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: #666;
+}
+
+/* Buttons */
+.registerBtn {
+  background-color: #000;
+  color: white;
+  padding: 8px 20px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.registerBtn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.logoutBtn {
+  /* background-color: transparent; */
+  border: 1px solid #000;
+  color: #000;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.logoutBtn:hover {
+  background-color: #000;
+  color: white;
+}
+
+.cartBtn {
+  background-color: #000;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.cartBtn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* Burger */
+.burgerBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.burgerLine {
+  width: 25px;
+  height: 2px;
+  background-color: #000;
+  border-radius: 1px;
+}
+
+/* Mobile menu */
+.mobileMenu {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background-color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+.mobileLink {
+  padding: 12px 15px;
+  color: #000;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.mobileLink:hover {
+  background-color: #f5f5f5;
+}
+
+.mobileRegisterBtn {
+  padding: 12px 15px;
+  background-color: #000;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+
+.mobileLogoutBtn {
+  padding: 12px 15px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.mobileCartBtn {
+  padding: 12px 15px;
+  background-color: #000;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}

@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 
 function Home() {
-  const BACKEND_URL = 'http://localhost:5000';
-
+const BACKEND_URL = process.env.REACT_APP_API_URL;
   const categories = [
     { name: 'MEN', image: `${BACKEND_URL}/images/Men.jpg`, category: 'men', alt: 'Men Fashion' },
     { name: 'WOMEN', image: `${BACKEND_URL}/images/Women.jpg`, category: 'women', alt: 'Women Fashion' },

@@ -6,59 +6,30 @@ function ProductCard({ product, onAddToCart }) {
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || '');
   const [quantity, setQuantity] = useState(1);
   const [showOptions, setShowOptions] = useState(false);
-  // Removed unused imgError state
+ 
+  const handleAddToCart = () => {
+    if (product.sizes && product.sizes.length > 0 && !selectedSize) {
+      alert('Please select a size');
+      return;
+    }
 
-  // const handleAddToCart = () => {
-  //   if (product.sizes && product.sizes.length > 0 && !selectedSize) {
-  //     alert('Please select a size');
-  //     return;
-  //   }
-  //   if (product.colors && product.colors.length > 0 && !selectedColor) {
-  //     alert('Please select a color');
-  //     return;
-  //   }
-  //   onAddToCart(product, quantity, selectedSize, selectedColor);
-  //   setShowOptions(false);
-  //   setQuantity(1);
-  // };
-const handleAddToCart = () => {
-  if (product.sizes && product.sizes.length > 0 && !selectedSize) {
-    alert('Please select a size');
-    return;
-  }
+    if (product.colors && product.colors.length > 0 && !selectedColor) {
+      alert('Please select a color');
+      return;
+    }
 
-  if (product.colors && product.colors.length > 0 && !selectedColor) {
-    alert('Please select a color');
-    return;
-  }
+    const fixedProduct = {
+      ...product,
+      imageFilename: product.imageFilename
+    };
 
-  const fixedProduct = {
-    ...product,
-    imageFilename: product.imageFilename
+    console.log("FINAL PRODUCT SENT TO CART:", fixedProduct);
+
+    onAddToCart(fixedProduct, quantity, selectedSize, selectedColor);
+
+    setShowOptions(false);
+    setQuantity(1);
   };
-
-  console.log("FINAL PRODUCT SENT TO CART:", fixedProduct);
-
-  onAddToCart(fixedProduct, quantity, selectedSize, selectedColor);
-
-  setShowOptions(false);
-  setQuantity(1);
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('en-US', {
@@ -67,35 +38,32 @@ const handleAddToCart = () => {
     }).format(price);
   };
 
-  // Construct image URL properly
   const getImageUrl = () => {
-    // If product already has an image URL, use it
     if (product.image) {
       return product.image;
     }
-    // If product has imageFilename, construct URL
+
     if (product.imageFilename) {
-      return `http://localhost:5000/images/${product.imageFilename}`;
+      return `${process.env.REACT_APP_API_URL}/images/${product.imageFilename}`;
     }
-    // Fallback
-    return 'http://localhost:5000/images/placeholder.jpg';
+
+    return `${process.env.REACT_APP_API_URL}/images/placeholder.jpg`;
   };
 
   return (
     <div style={styles.card} className="product-card">
       <div style={styles.imageContainer}>
-        <img 
-          src={getImageUrl()}
+        <img
+          src={product.image}
           alt={product.name}
           style={styles.image}
           onError={(e) => {
-            console.log(`Failed to load: ${getImageUrl()}`);
-            e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"%3E%3Crect width="300" height="300" fill="%23f0f0f0"/%3E%3Ctext x="50%25" y="50%25" font-size="16" text-anchor="middle" fill="%23999"%3ENo Image%3C/text%3E%3C/svg%3E';
+            e.target.src = `${process.env.REACT_APP_API_URL}/images/placeholder.jpg`;
           }}
         />
-        
+
         {/* Quick view button */}
-        <button 
+        <button
           style={styles.quickView}
           onClick={() => setShowOptions(!showOptions)}
         >
@@ -107,13 +75,13 @@ const handleAddToCart = () => {
         <h3 style={styles.name}>{product.name}</h3>
         <p style={styles.description}>{product.description}</p>
         <p style={styles.price}>{formatPrice(product.price)}</p>
-        
+
         {/* Size options */}
         {product.sizes && product.sizes.length > 0 && product.sizes[0] !== 'One Size' && (
           <div style={styles.options}>
             <label style={styles.label}>Size:</label>
-            <select 
-              value={selectedSize} 
+            <select
+              value={selectedSize}
               onChange={(e) => setSelectedSize(e.target.value)}
               style={styles.select}
             >
@@ -123,7 +91,7 @@ const handleAddToCart = () => {
             </select>
           </div>
         )}
-        
+
         {/* Color options */}
         {product.colors && product.colors.length > 0 && (
           <div style={styles.options}>
@@ -147,20 +115,20 @@ const handleAddToCart = () => {
             </div>
           </div>
         )}
-        
+
         {/* Quantity selector */}
         {showOptions && (
           <div style={styles.quantitySection}>
             <label style={styles.label}>Quantity:</label>
             <div style={styles.quantityControls}>
-              <button 
+              <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 style={styles.qtyBtn}
               >
                 -
               </button>
               <span style={styles.quantity}>{quantity}</span>
-              <button 
+              <button
                 onClick={() => setQuantity(quantity + 1)}
                 style={styles.qtyBtn}
               >
@@ -169,9 +137,9 @@ const handleAddToCart = () => {
             </div>
           </div>
         )}
-        
+
         {/* Add to cart button */}
-        <button 
+        <button
           style={styles.addToCartBtn}
           onClick={handleAddToCart}
           onMouseEnter={(e) => e.target.style.backgroundColor = '#333'}
